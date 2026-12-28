@@ -1,0 +1,137 @@
+{
+  "manifest_version": 3,
+  "name": "公文自動填入小幫手（台南市公文系統）",
+  "short_name": "公文自動填入",
+  "version": "1.7.2",
+  "description": "台南市公文系統（SPEED30）簽辦範本複製與對照、單筆／批次歸檔、限辦提醒，以及公文 PDF 轉各校 XOOPS 校網無障礙公告；純本機運行、不接外部 AI。",
+  "permissions": [
+    "storage",
+    "downloads",
+    "debugger",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://odm.tn.edu.tw/*",
+    "https://*.tn.edu.tw/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "公文自動填入：我的設定",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tn.edu.tw/*modules/school/*"
+      ],
+      "include_globs": [
+        "*op=school_content_create*"
+      ],
+      "js": [
+        "vendor/pdf.min.js",
+        "vendor/pdf.worker.min.js",
+        "parser.js",
+        "edition.js",
+        "panel.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.tn.edu.tw/*modules/school/*"
+      ],
+      "include_globs": [
+        "*op=school_content_create*"
+      ],
+      "js": [
+        "bridge-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.tn.edu.tw/*modules/school/*"
+      ],
+      "js": [
+        "school-news-fab.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://odm.tn.edu.tw/*"
+      ],
+      "exclude_matches": [
+        "https://odm.tn.edu.tw/SPEED30/SUPERDESK/SUPERDESK/EIC*"
+      ],
+      "js": [
+        "edition.js",
+        "sign-templates.js",
+        "odis.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://odm.tn.edu.tw/*"
+      ],
+      "exclude_matches": [
+        "https://odm.tn.edu.tw/SPEED30/SUPERDESK/SUPERDESK/EIC*"
+      ],
+      "js": [
+        "odis-main.js"
+      ],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://odm.tn.edu.tw/SPEED30/SUPERDESK/SUPERDESK/EIC*"
+      ],
+      "js": [
+        "edition.js",
+        "sign-templates.js",
+        "tainan-fill.js",
+        "edms.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://odm.tn.edu.tw/SPEED30/SUPERDESK/SUPERDESK/EIC*"
+      ],
+      "js": [
+        "edms-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://odm.tn.edu.tw/*"
+      ],
+      "js": [
+        "edition.js",
+        "probe.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
